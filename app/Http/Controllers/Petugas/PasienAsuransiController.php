@@ -8,6 +8,7 @@ use App\Models\PasienAsuransi;
 use App\Models\PerusahaanAsuransi;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
 class PasienAsuransiController extends Controller
@@ -24,8 +25,15 @@ class PasienAsuransiController extends Controller
         $validated = $request->validate([
             'perusahaan_asuransi_id' => ['required', 'exists:perusahaan_asuransis,id'],
             'no_polis' => ['required', 'string', 'max:100'],
-            'prioritas' => ['required', 'integer', 'in:1,2'],
+            'prioritas' => [
+                'required',
+                'integer',
+                'in:1,2',
+                Rule::unique('pasien_asuransis', 'prioritas')->where('pasien_id', $pasien->id),
+            ],
             'masa_berlaku' => ['required', 'date'],
+        ], [
+            'prioritas.unique' => 'Pasien ini sudah memiliki polis dengan prioritas tersebut. Silakan pilih prioritas lain atau ubah polis yang sudah ada.',
         ]);
 
         $pasien->pasienAsuransis()->create($validated);
@@ -47,8 +55,17 @@ class PasienAsuransiController extends Controller
         $validated = $request->validate([
             'perusahaan_asuransi_id' => ['required', 'exists:perusahaan_asuransis,id'],
             'no_polis' => ['required', 'string', 'max:100'],
-            'prioritas' => ['required', 'integer', 'in:1,2'],
+            'prioritas' => [
+                'required',
+                'integer',
+                'in:1,2',
+                Rule::unique('pasien_asuransis', 'prioritas')
+                    ->where('pasien_id', $pasien->id)
+                    ->ignore($asuransi->id),
+            ],
             'masa_berlaku' => ['required', 'date'],
+        ], [
+            'prioritas.unique' => 'Pasien ini sudah memiliki polis dengan prioritas tersebut. Silakan pilih prioritas lain.',
         ]);
 
         $asuransi->update($validated);

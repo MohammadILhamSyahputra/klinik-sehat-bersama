@@ -77,7 +77,7 @@
 
                         <!-- Email Address -->
                         <div>
-                            <x-input-label for="email" :value="__('Email Petugas / Dokter / Kasir')" class="font-medium text-gray-700" />
+                            <x-input-label for="email" :value="__('Email')" class="font-medium text-gray-700" />
                             <x-text-input id="email" class="block mt-1 w-full rounded-lg border-gray-300 focus:border-teal-500 focus:ring-teal-500 shadow-sm" type="email" name="email" :value="old('email')" required autofocus autocomplete="username" placeholder="nama@klinik.com" />
                             <x-input-error :messages="$errors->get('email')" class="mt-2" />
                         </div>
@@ -112,7 +112,7 @@
                             </button>
                         </div>
 
-                        <div class="mt-4 pt-4 border-t border-gray-100 text-xs text-gray-500 space-y-1">
+                        <!-- <div class="mt-4 pt-4 border-t border-gray-100 text-xs text-gray-500 space-y-1">
                             <p class="font-semibold text-gray-600">Akun Pengujian Demo (Seeder):</p>
                             <div class="grid grid-cols-1 sm:grid-cols-3 gap-1.5 pt-1">
                                 <div class="bg-gray-50 rounded-md px-2.5 py-1.5 border border-gray-100">
@@ -131,7 +131,7 @@
                             <p class="text-[11px] text-gray-400 pt-1">Kata sandi semua akun demo: <span class="font-mono text-teal-700">password</span></p>
                         </div>
                     </form>
-                </div>
+                </div> -->
 
             </div>
         </div>

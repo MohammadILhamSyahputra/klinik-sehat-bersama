@@ -53,7 +53,7 @@
                             </svg>
                             Penebusan Resep & Pemotongan Stok Apotek
                         </h3>
-                        <p class="text-xs text-gray-400">Activity Diagram 12 &bull; Sequence Diagram 12 (Kondisi Khusus: Obat tidak diserahkan dikeluarkan dari tagihan).</p>
+                        <!-- <p class="text-xs text-gray-400">Activity Diagram 12 &bull; Sequence Diagram 12 (Kondisi Khusus: Obat tidak diserahkan dikeluarkan dari tagihan).</p> -->
                     </div>
                     <div>
                         <span class="text-xs font-semibold px-2.5 py-1 rounded bg-gray-100 text-gray-700">
@@ -111,7 +111,7 @@
             <div class="lg:col-span-2 bg-white p-6 rounded-xl border border-gray-100 shadow-sm space-y-4">
                 <div class="flex justify-between items-center border-b border-gray-100 pb-2">
                     <h3 class="font-bold text-gray-800 text-base">Rincian Item Biaya Kunjungan</h3>
-                    <span class="text-xs text-gray-400">Activity Diagram 8 &bull; Sequence Diagram 6</span>
+                    <!-- <span class="text-xs text-gray-400">Activity Diagram 8 &bull; Sequence Diagram 6</span> -->
                 </div>
 
                 <div class="overflow-x-auto">
@@ -172,7 +172,7 @@
                 @if($tagihan->kunjungan->pasien->pasienAsuransis->isNotEmpty() && $tagihan->status !== 'Ditutup')
                     <div class="mt-6 pt-5 border-t border-gray-100 bg-blue-50/40 p-5 rounded-xl border border-blue-100 space-y-4">
                         <div class="flex items-center justify-between">
-                            <h4 class="font-bold text-sm text-blue-900">Pengajuan Klaim Asuransi (Activity 10 & Sequence 7)</h4>
+                            <h4 class="font-bold text-sm text-blue-900">Pengajuan Klaim Asuransi</h4>
                             <span class="text-xs text-blue-700">Pasien memiliki {{ $tagihan->kunjungan->pasien->pasienAsuransis->count() }} polis aktif</span>
                         </div>
 
