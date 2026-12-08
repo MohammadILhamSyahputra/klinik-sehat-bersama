@@ -1,3 +1,172 @@
+<style>
+@media print {
+    nav,
+    header,
+    .no-print,
+    footer,
+    #web-area {
+        display: none !important;
+    }
+
+    * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+
+    html, body {
+        background: #fff !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        font-family: 'Courier New', Courier, monospace !important;
+        color: #000 !important;
+    }
+
+    @page {
+        size: 80mm auto;
+        margin: 4mm;
+    }
+
+    #print-karcis {
+        display: block !important;
+        width: 72mm;
+        margin: 0 auto;
+        padding: 6pt 8pt;
+        border: 1.5pt dashed #000;
+        text-align: center;
+    }
+
+    .karcis-header {
+        border-bottom: 1pt dashed #000;
+        padding-bottom: 6pt;
+        margin-bottom: 8pt;
+    }
+    .karcis-header h1 {
+        font-size: 11pt;
+        font-weight: bold;
+        margin: 0;
+        text-transform: uppercase;
+        letter-spacing: 0.5pt;
+    }
+    .karcis-header p {
+        font-size: 7.5pt;
+        margin: 2pt 0 0 0;
+    }
+
+    .karcis-title {
+        font-size: 8.5pt;
+        font-weight: bold;
+        text-transform: uppercase;
+        letter-spacing: 1pt;
+        margin-bottom: 2pt;
+    }
+
+    .karcis-nomor {
+        font-size: 36pt;
+        font-weight: bold;
+        line-height: 1.1;
+        margin: 4pt 0;
+        letter-spacing: 1pt;
+    }
+
+    .karcis-tanggal {
+        font-size: 8pt;
+        margin-bottom: 8pt;
+        padding-bottom: 6pt;
+        border-bottom: 1pt dashed #000;
+    }
+
+    .karcis-detail {
+        text-align: left;
+        font-size: 8pt;
+        line-height: 1.45;
+        margin-bottom: 8pt;
+        padding-bottom: 6pt;
+        border-bottom: 1pt dashed #000;
+    }
+    .karcis-detail table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+    .karcis-detail td {
+        padding: 1.5pt 0;
+        vertical-align: top;
+    }
+    .karcis-detail td.label {
+        width: 34%;
+        font-weight: bold;
+    }
+    .karcis-detail td.sep {
+        width: 6%;
+        text-align: center;
+    }
+
+    .karcis-footer {
+        font-size: 7.5pt;
+        line-height: 1.35;
+    }
+}
+
+@media screen {
+    #print-karcis {
+        display: none;
+    }
+    #web-area {
+        display: block;
+    }
+}
+</style>
+
+{{-- ============================================================ --}}
+{{-- AREA CETAK KARCIS ANTRIAN (hanya tampil saat window.print)  --}}
+{{-- ============================================================ --}}
+<div id="print-karcis">
+    <div class="karcis-header">
+        <h1>Klinik Sehat Bersama</h1>
+        <p>Jl. Kesehatan No. 1, Kota Sehat</p>
+        <p>Telp: (021) 555-0100</p>
+    </div>
+
+    <div class="karcis-title">Nomor Antrian Pasien</div>
+    <div class="karcis-nomor">#{{ $kunjungan->no_antrian }}</div>
+    <div class="karcis-tanggal">
+        {{ $kunjungan->tgl_kunjungan->format('d/m/Y') }} &bull; {{ $kunjungan->created_at->format('H:i') }} WIB
+    </div>
+
+    <div class="karcis-detail">
+        <table>
+            <tr>
+                <td class="label">Pasien</td>
+                <td class="sep">:</td>
+                <td><strong>{{ $kunjungan->pasien->nama }}</strong></td>
+            </tr>
+            <tr>
+                <td class="label">NIK</td>
+                <td class="sep">:</td>
+                <td>{{ $kunjungan->pasien->no_identitas }}</td>
+            </tr>
+            <tr>
+                <td class="label">Dokter</td>
+                <td class="sep">:</td>
+                <td>dr. {{ $kunjungan->dokter->user->name }}</td>
+            </tr>
+            <tr>
+                <td class="label">Poli</td>
+                <td class="sep">:</td>
+                <td>{{ $kunjungan->dokter->spesialisasi }}</td>
+            </tr>
+        </table>
+    </div>
+
+    <div class="karcis-footer">
+        Harap menunggu di ruang tunggu.<br>
+        Terima kasih atas kunjungan Anda.
+    </div>
+</div>
+
+{{-- ============================================================ --}}
+{{-- AREA WEB (tampil normal di browser)                         --}}
+{{-- ============================================================ --}}
+<div id="web-area">
 <x-app-layout>
     <x-slot name="header">
         <div class="flex items-center justify-between">
@@ -106,4 +275,5 @@
         </div>
     </div>
 </x-app-layout>
+</div>
 
